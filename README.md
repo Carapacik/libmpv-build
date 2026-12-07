@@ -136,21 +136,32 @@ Examples:
 
 ## Dependencies
 
-| Dependency       | Version   |
-| ---------------- | --------- |
-| `fast-float`     | `9.0.0`   |
-| `ffmpeg`         | `9.1`   |
-| `libplacebo`     | `7.387.0` |
-| `libxml2`        | `2.15.4`  |
-| `mbedtls`        | `3.6.8`   |
-| `mimalloc`       | `3.7.2`   |
-| `mpv`            | `0.42.0`  |
-| `vulkan-headers` | `1.4.371` |
-| `zlib`           | `1.4`   |
+| Dependency       | Version     |
+| ---------------- | ----------- |
+| `fast-float`     | `9.0.0`     |
+| `ffmpeg`         | `9.1`       |
+| `glslang`        | `16.7.0`    |
+| `libplacebo`     | `7.387.0`   |
+| `libxml2`        | `2.15.4`    |
+| `mbedtls`        | `3.6.8`     |
+| `mimalloc`       | `3.7.2`     |
+| `MoltenVK`       | `1.4.2`     |
+| `mpv`            | `0.42.0`    |
+| `shaderc`        | `2026.5`    |
+| `spirv-cross`    | `1.4.363.0` |
+| `spirv-headers`  | `fb1379425` |
+| `spirv-tools`    | `2026.5`    |
+| `vulkan-headers` | `1.4.371`   |
+| `vulkan-loader`  | `1.4.371`   |
+| `zlib`           | `1.4`       |
+
+Vulkan-Loader uses the same release as Vulkan-Headers. The SPIRV-Headers revision is shared by [shaderc](https://github.com/google/shaderc/blob/v2026.5/DEPS), [glslang](https://github.com/KhronosGroup/glslang/blob/16.7.0/known_good.json) and [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools/blob/v2026.5/DEPS). SPIRV-Cross uses the Vulkan SDK tag.
+
+The full list of pinned libraries and checksums is in [sources/dependencies.yml](sources/dependencies.yml).
 
 ## Toolchains
 
-- Android: `NDK r27`, `API 21`
+- Android: `NDK r30` (`30.0.16248370`), `API 21`
 - iOS, macOS: `Xcode 16`
 - Linux: system `gcc`
-- Windows: [llvm-mingw](https://github.com/mstorsjo/llvm-mingw)
+- Windows: [llvm-mingw 20261202](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261202)
