@@ -328,13 +328,13 @@ def get_dependencies(base: Path, build_variant: Optional[BuildVariant] = None) -
 
 # Downloads and extracts the Android NDK once; returns its root
 def fetch_android_ndk(base: Path) -> Path:
-    release = "r29"
+    release = "r30"
     root = base / TOOLCHAIN_DIR / f"android-ndk-{release}"
     if (root / "toolchains").is_dir():
         return root
     root.mkdir(parents=True, exist_ok=True)
     archive = base / TOOLCHAIN_DIR / f"android-ndk-{release}-linux.zip"
-    download(f"https://dl.google.com/android/repository/{archive.name}", "4abbbcdc842f3d4879206e9695d52709603e52dd68d3c1fff04b3b5e7a308ecf", archive)
+    download(f"https://dl.google.com/android/repository/{archive.name}", "753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2", archive)
     unarchive(archive, root)
     kids = [kid for kid in root.iterdir() if not kid.name.startswith(".")]
     if len(kids) == 1 and kids[0].is_dir():
@@ -348,7 +348,7 @@ def fetch_android_ndk(base: Path) -> Path:
 
 # Downloads and extracts llvm-mingw once; returns its root
 def fetch_llvm_mingw(base: Path) -> Path:
-    release = "20261117"
+    release = "20261202"
     root = base / TOOLCHAIN_DIR / f"llvm-mingw-{release}"
     if (root / "bin").is_dir():
         return root
@@ -356,7 +356,7 @@ def fetch_llvm_mingw(base: Path) -> Path:
     archive = base / TOOLCHAIN_DIR / f"llvm-mingw-{release}-ucrt-ubuntu-22.04-x86_64.tar.xz"
     download(
         f"https://github.com/mstorsjo/llvm-mingw/releases/download/{release}/{archive.name}",
-        "e7a15a49a2ea95e9f3d8a9d0cfabe5052a4b10fb4777cc54de5a8c27b64bb701",
+        "a6e2251b0e80035795726afe6b8f5be7c095826ff28434188ce18c4b82f0802b",
         archive,
     )
     unarchive(archive, root)
@@ -803,7 +803,8 @@ def build_dependency(base: Path, dependency: Dependency, build_target: BuildTarg
 def fetch_dependency(base: Path, name: str, url: str, sha: str) -> Path:
     dest = base / DEPS_DIR / name
     (base / DEPS_DIR).mkdir(parents=True, exist_ok=True)
-    archive = base / DEPS_DIR / url.rsplit("/", 1)[-1]
+    # Several Vulkan SDK components share the same archive filename.
+    archive = base / DEPS_DIR / f"{name}-{url.rsplit('/', 1)[-1]}"
     download(url, sha, archive)
     unarchive(archive, dest)
     flatten_single_top(dest)

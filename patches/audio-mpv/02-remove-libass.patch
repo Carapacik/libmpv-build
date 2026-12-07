@@ -1,8 +1,7 @@
 diff --git a/meson.build b/meson.build
 --- a/meson.build
 +++ b/meson.build
-@@ -29,12 +29,10 @@
- 
+@@ -30,11 +30,9 @@
  libplacebo = dependency('libplacebo', version: '>=7.387.0',
                  default_options: ['default_library=static', 'demos=false'])
  
@@ -18,8 +17,7 @@ diff --git a/meson.build b/meson.build
 diff --git a/meson.build b/meson.build
 --- a/meson.build
 +++ b/meson.build
-@@ -46,6 +46,6 @@
-     'debug': get_option('debug'),
+@@ -47,5 +47,5 @@
      'ffmpeg': true,
      'gpl': get_option('gpl'),
 -    'libass': true,

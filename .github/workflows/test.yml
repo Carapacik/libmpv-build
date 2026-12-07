@@ -37,7 +37,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Install Host Tools
@@ -76,7 +76,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
@@ -103,7 +103,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
@@ -130,11 +130,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -162,7 +162,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
@@ -194,7 +194,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Install Host Tools
@@ -233,7 +233,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
@@ -260,7 +260,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
@@ -287,11 +287,11 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 17
@@ -319,7 +319,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check Out Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.setup.outputs.sha }}
       - name: Set Up Flutter
