@@ -136,21 +136,25 @@ Examples:
 
 ## Dependencies
 
-| Dependency       | Version   |
-| ---------------- | --------- |
-| `fast-float`     | `8.2.2`   |
-| `ffmpeg`         | `9.0.2`   |
-| `libplacebo`     | `7.387.0` |
-| `libxml2`        | `2.15.4`  |
-| `mbedtls`        | `3.6.7`   |
-| `mimalloc`       | `3.6.1`   |
-| `mpv`            | `0.42.0`  |
-| `vulkan-headers` | `1.4.368` |
-| `zlib`           | `1.3.1`   |
+| Dependency       | Version     |
+| ---------------- | ----------- |
+| `fast-float`     | `9.0.0`     |
+| `ffmpeg`         | `9.1`       |
+| `libplacebo`     | `7.387.0`   |
+| `libxml2`        | `2.15.4`    |
+| `mbedtls`        | `3.6.8`     |
+| `mimalloc`       | `3.7.2`     |
+| `mpv`            | `0.42.0`    |
+| `Vulkan SDK`     | `1.4.363.0` |
+| `zlib`           | `1.4`       |
+
+Vulkan-Headers, Vulkan-Loader, glslang, SPIRV-Headers, SPIRV-Tools and SPIRV-Cross use the same Vulkan SDK tag. The [SDK manifest](https://vulkan.lunarg.com/sdk/download/1.4.363.0/mac/config.json) pairs them with shaderc 2026.4 and MoltenVK 1.4.2.
+
+The full list of pinned libraries and checksums is in [sources/dependencies.yml](sources/dependencies.yml).
 
 ## Toolchains
 
-- Android: `NDK r27`, `API 21`
+- Android: `NDK r30`, `API 21`
 - iOS, macOS: `Xcode 16`
 - Linux: system `gcc`
-- Windows: [llvm-mingw](https://github.com/mstorsjo/llvm-mingw)
+- Windows: [llvm-mingw 20261202](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261202)
