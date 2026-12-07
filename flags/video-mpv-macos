@@ -1,3 +1,4 @@
-# video outputs
+# Use the host CGL context without the Swift application bridge.
 
--Dvulkan=enabled
+-Dcocoa=disabled
+-Dvideotoolbox-gl=enabled
