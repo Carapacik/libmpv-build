@@ -1,0 +1,5 @@
+# media_kit uses the OpenGL render API.
+
+-Dglslang=disabled
+-Dshaderc=disabled
+-Dvulkan=disabled

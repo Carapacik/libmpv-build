@@ -1,0 +1,15 @@
+--- a/meson.build
++++ b/meson.build
+@@ -1554,5 +1554,10 @@
++# An embedding app can supply a CGL context without mpv's Swift UI.
++host_cgl = darwin and get_option('libmpv') and plain_gl.allowed() and not features['cocoa']
++if host_cgl and get_option('videotoolbox-gl').enabled()
++    dependencies += dependency('appleframeworks', modules: 'OpenGL')
++endif
+ videotoolbox_gl = get_option('videotoolbox-gl').require(
+-    features['gl-cocoa'] or features['ios-gl'],
+-    error_message: 'gl-cocoa nor ios-gl could be found!',
++    features['gl-cocoa'] or features['ios-gl'] or host_cgl,
++    error_message: 'VideoToolbox requires an OpenGL context',
+ )
+ features += {'videotoolbox-gl': videotoolbox_gl.allowed()}

@@ -2,3 +2,8 @@
 
 -framework CoreFoundation
 -framework CoreText
+
+# VideoToolbox texture interop
+
+-framework OpenGLES
+-framework CoreVideo
