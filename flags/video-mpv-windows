@@ -1,0 +1,8 @@
+# Direct D3D11 output with the libmpv software renderer as fallback
+
+-Dd3d11=enabled
+-Dd3d-hwaccel=enabled
+-Dshaderc=enabled
+-Dspirv-cross=enabled
+-Dgl=disabled
+-Dplain-gl=disabled

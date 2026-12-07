@@ -1,18 +1,86 @@
+- name: dav1d
+  version: 1.5.5
+  url: https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.bz2
+  sha256: afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9
+  tool: meson
+  dependencies: []
+  variants: [video]
 - name: fast-float
-  version: 8.2.2
-  url: https://github.com/fastfloat/fast_float/archive/refs/tags/v8.2.2.tar.gz
-  sha256: e64b5fff88e04959154adbd5fb83331d91f2e04ac06454671cdfcbdff172b158
+  version: 9.0.0
+  url: https://github.com/fastfloat/fast_float/archive/refs/tags/v9.0.0.tar.gz
+  sha256: cfba46a91942ccf9261a442f3e07b7b3e08f59cf50cbcaeff2c442732f2441d7
   tool: cmake
   dependencies: []
 - name: ffmpeg
-  version: 9.0.2
-  url: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
-  sha256: 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+  version: "9.1"
+  url: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+  sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
   tool: configure
   dependencies:
+    - dav1d
     - libxml2
     - mbedtls
+    - moltenvk-ios
+    - moltenvk-macos
+    - vulkan-loader
     - zlib
+- name: freetype
+  version: 2.15.0
+  url: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
+  sha256: 93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5
+  tool: meson
+  dependencies:
+    - zlib
+  variants: [video]
+- name: fribidi
+  version: 1.0.18
+  url: https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz
+  sha256: 1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f
+  tool: meson
+  dependencies: []
+  variants: [video]
+- name: glslang
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+  sha256: cda24ec765e6d2845d106b7caa593f34127195a88524cf87821ff0088fb6edec
+  tool: cmake
+  dependencies: []
+  os: [ios, linux, macos, windows]
+  variants: [video]
+- name: harfbuzz
+  version: 15.2.0
+  url: https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz
+  sha256: e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb
+  tool: meson
+  dependencies:
+    - freetype
+  variants: [video]
+- name: libdisplay-info
+  version: 0.4.0
+  url: https://gitlab.freedesktop.org/emersion/libdisplay-info/-/archive/0.4.0/libdisplay-info-0.4.0.tar.gz
+  sha256: 787b58aec473830b0030251ba2b880560b4b3853dc5d6961a6e9701abae29b55
+  tool: meson
+  dependencies: []
+  os: [linux]
+  variants: [video]
+- name: libdrm
+  version: 2.4.134
+  url: https://gitlab.freedesktop.org/mesa/drm/-/archive/libdrm-2.4.134/drm-libdrm-2.4.134.tar.bz2
+  sha256: be216ba675f172e8e7cf908c7da85e3d76cb84ae1cb98e4c7e6089e487a2ec99
+  tool: meson
+  dependencies: []
+  os: [linux]
+  variants: [video]
+- name: libass
+  version: 0.17.5
+  url: https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.gz
+  sha256: caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a
+  tool: meson
+  dependencies:
+    - freetype
+    - fribidi
+    - harfbuzz
+  variants: [video]
 - name: libplacebo
   version: 7.387.0
   url: https://github.com/haasn/libplacebo/archive/refs/tags/v7.387.0.tar.gz
@@ -20,7 +88,13 @@
   tool: meson
   dependencies:
     - fast-float
+    - glslang
+    - moltenvk-ios
+    - moltenvk-macos
+    - shaderc
+    - spirv-cross
     - vulkan-headers
+    - vulkan-loader
 - name: libxml2
   version: 2.15.4
   url: https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz
@@ -29,18 +103,34 @@
   dependencies:
     - zlib
 - name: mbedtls
-  version: 3.6.7
-  url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.7/mbedtls-3.6.7.tar.bz2
-  sha256: a7e8bcbec0e6f761b4af24f25677626b35f762f68eef79c08677a363212d11f6
+  version: 3.6.8
+  url: https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.8/mbedtls-3.6.8.tar.bz2
+  sha256: bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
   tool: cmake
   dependencies: []
 - name: mimalloc
-  version: 3.6.1
-  url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.6.1.tar.gz
-  sha256: 2672e6a99d4579fb4bb32d9de0d63aa424ce600d31fbfaf06eb74d940d2e07a6
+  version: 3.7.2
+  url: https://github.com/microsoft/mimalloc/archive/refs/tags/v3.7.2.tar.gz
+  sha256: 17dc88504eeb6afd06608fb3ee9ded73e1b482a8a606fbccf195a0fd3200b7eb
   tool: cmake
   dependencies: []
   os: [linux]
+- name: moltenvk-ios
+  version: 1.4.2
+  url: https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-ios.tar
+  sha256: b5d947b1660e6e9fed40b9cd2387e160aaab9e80b775c0cef7e14059405178c1
+  tool: prebuilt
+  dependencies: []
+  os: [ios]
+  variants: [video]
+- name: moltenvk-macos
+  version: 1.4.2
+  url: https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar
+  sha256: f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e
+  tool: prebuilt
+  dependencies: []
+  os: [macos]
+  variants: [video]
 - name: mpv
   version: 0.42.0
   url: https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz
@@ -48,17 +138,64 @@
   tool: meson
   dependencies:
     - ffmpeg
+    - libass
+    - libdisplay-info
+    - libdrm
     - libplacebo
+    - moltenvk-ios
+    - moltenvk-macos
+    - vulkan-loader
     - zlib
-- name: vulkan-headers
-  version: 1.4.368
-  url: https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.368.tar.gz
-  sha256: 5c5c6f64fcce28a24cc934143a048707af036a858e4ed11d7f71fe016006ecda
+- name: shaderc
+  version: "2026.4"
+  url: https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz
+  sha256: f06ce5bcca94e5df7f34e115743597d0ad2e13c5fe9213c67dc8c76031241947
+  tool: cmake
+  dependencies: [glslang, spirv-headers, spirv-tools]
+  os: [windows]
+  variants: [video]
+- name: spirv-cross
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+  sha256: f708982e88b763ef5b0394ed468fc2c3628f68cdab89f2e7a946cd628c04e721
   tool: cmake
   dependencies: []
+  os: [windows]
+  variants: [video]
+- name: spirv-headers
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+  sha256: 5b3a0d099f5c7649e29c0938476c462e71d66ad89a0bde42fa1ba3eb476956c9
+  tool: source
+  dependencies: []
+  os: [windows]
+  variants: [video]
+- name: spirv-tools
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+  sha256: e6c83a215538fbfd265ccf398d3877985055df1273dbed73912bd05307664688
+  tool: source
+  dependencies: []
+  os: [windows]
+  variants: [video]
+- name: vulkan-headers
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+  sha256: 4a078be12bef21cfebc09d878b77a63cff9d68f899254a0b00d0e37ef73e7f7e
+  tool: cmake
+  dependencies: []
+- name: vulkan-loader
+  version: 1.4.363.0
+  url: https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.363.0.zip
+  sha256: 1a8d884bd50e8455f7a542dd8f18f78375a2093b6f3d03426c249a22d77d4298
+  tool: cmake
+  dependencies:
+    - vulkan-headers
+  os: [linux]
+  variants: [video]
 - name: zlib
-  version: 1.3.1
-  url: https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
-  sha256: 9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
+  version: "1.4"
+  url: https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz
+  sha256: 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
   tool: configure
   dependencies: []
