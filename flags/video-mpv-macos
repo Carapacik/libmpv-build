@@ -1,0 +1,4 @@
+# Use the host CGL context without the Swift application bridge.
+
+-Dcocoa=disabled
+-Dvideotoolbox-gl=enabled

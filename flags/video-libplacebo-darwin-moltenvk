@@ -1,0 +1,3 @@
+-Dglslang=enabled
+-Dshaderc=disabled
+-Dvulkan=enabled

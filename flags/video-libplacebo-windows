@@ -1,0 +1,8 @@
+# GPU renderers
+
+-Dd3d11=enabled
+-Dshaderc=enabled
+-Dglslang=disabled
+-Dopengl=disabled
+-Dgl-proc-addr=disabled
+-Dvulkan=disabled

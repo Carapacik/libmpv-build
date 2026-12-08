@@ -1,0 +1,10 @@
+# system font provider frameworks
+
+-framework ApplicationServices
+-framework CoreFoundation
+-framework CoreText
+
+# VideoToolbox texture interop
+
+-framework IOSurface
+-framework CoreVideo
